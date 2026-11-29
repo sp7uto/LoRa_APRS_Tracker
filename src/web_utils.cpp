@@ -142,6 +142,16 @@ namespace WEB_Utils {
             return defaultValue;
         };
 
+        // Validate startup RF selector before changing any settings.
+        int startupProfile = Config.startupLoRaProfile;
+        if (request->hasParam("startupLoRaProfile", true)) {
+            String raw = getParamStringSafe("startupLoRaProfile");
+            if (raw.length() != 1 || raw[0] < '0' || raw[0] > '4' || raw.toInt() > (int)Config.loraTypes.size()) {
+                request->send(400, "text/plain", "Invalid startup LoRa profile");
+                return;
+            }
+            startupProfile = raw.toInt();
+        }
         // Validate every profile before changing any settings.
         if (Config.beacons.size() != TRACKER_PROFILE_COUNT) {
             request->send(500, "text/plain", "Invalid stored profile count");
@@ -239,6 +249,7 @@ namespace WEB_Utils {
         }
 
         // LORA
+        Config.startupLoRaProfile = startupProfile;
         for (int i = 0; i < 4; i++) {
             Config.loraTypes[i].frequency       = getParamDoubleSafe("lora." + String(i) + ".frequency", Config.loraTypes[i].frequency);
             Config.loraTypes[i].spreadingFactor = getParamIntSafe("lora." + String(i) + ".spreadingFactor", Config.loraTypes[i].spreadingFactor);

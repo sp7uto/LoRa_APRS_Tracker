@@ -146,6 +146,7 @@ public:
     bool    sendAltitude;
     bool    disableGPS;
     bool    cadActive;
+    int     startupLoRaProfile; // 0 = last used; 1..4 = fixed startup slot
 
     void setDefaultValues();
     bool writeFile();

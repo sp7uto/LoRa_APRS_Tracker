@@ -332,7 +332,7 @@ namespace STATION_Utils {
                     myBeaconsIndex = (index >= 0 && index < (int)Config.beacons.size() && usableTrackerCallsign(Config.beacons[index].callsign.c_str())) ? index : 0;
                     logMessage = "Callsign Index:";
                 } else if (type == 1) {
-                    loraIndex = index;
+                    loraIndex = (index >= 0 && index < (int)Config.loraTypes.size()) ? index : 0;
                     logMessage = "LoRa Freq Index:";
                 } else {
                     screenBrightness = index;

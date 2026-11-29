@@ -49,6 +49,7 @@ ____________________________________________________________________*/
 #include "joystick_utils.h"
 #include "configuration.h"
 #include "own_frames.h"
+#include "startup_lora_profile.h"
 #include "battery_utils.h"
 #include "station_utils.h"
 #include "thermal_utils.h"
@@ -141,6 +142,7 @@ void setup() {
 
     STATION_Utils::loadIndex(0);    // callsign Index
     STATION_Utils::loadIndex(1);    // lora freq settins Index
+    loraIndex = selectStartupLoRaIndex(Config.startupLoRaProfile, loraIndex, (int)Config.loraTypes.size());
     STATION_Utils::nearStationInit();
     startupScreen(loraIndex, versionDate);
 

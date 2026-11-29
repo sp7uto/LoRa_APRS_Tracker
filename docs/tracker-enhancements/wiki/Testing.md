@@ -17,3 +17,5 @@ PL: Kompilacja Heltec V3 GPS [c2be3fa](https://github.com/sp7uto/LoRa_APRS_Track
 EN: Heltec V3 GPS CI succeeded. Physical checks pending: all three pages and PRG exit, WebUI refresh, GET JSON and unchanged configuration before/after. Compare compiled target with actual PCB markings. [Hardware Information](Hardware-Information).
 
 PL/EN: Accept own frames: host test `tests/own_frames.cpp`; test ON/OFF with local beacon, received own SSID, different SSID, external source, restart and older JSON. Verify application TX and RF RX/TX unchanged. Physical tests pending. / Sprawdź działanie ON/OFF, zapis po restarcie i brak zmian RF.
+
+Startup LoRa profile: host test `tests/startup_lora_profile.cpp` checks 0–4 and invalid indices. Hardware: test legacy JSON, fixed PL after restart, manual change, reboot back to PL, Last used, backup/restore. / Test sprzętowy pozostaje do wykonania.

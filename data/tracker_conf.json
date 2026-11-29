@@ -72,6 +72,7 @@
     "sendAltitude": true,
     "disableGPS": false,
     "cadActive": true,
+    "startupLoRaProfile": 0,
     "email": ""
   },
   "winlink": {

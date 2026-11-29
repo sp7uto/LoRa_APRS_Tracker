@@ -23,3 +23,9 @@ EN: Select Tracker and CA2RXU (3 slots) or SP7UTO (4 slots). Generator does not 
 PL: Zakładka Hardware Information jest osobna od edytowalnej zakładki Hardware. Nie wymaga Save. EN: Hardware Information is separate from editable Hardware settings; no Save is required. [Hardware Information](Hardware-Information).
 
 PL: [Accept own frames](Mobile-Applications#accept-own-frames-sp7uto) w sekcji Connectivity → Bluetooth; domyślnie ON. EN: Bluetooth own-frame forwarding, defaults ON; see [Mobile Applications](Mobile-Applications).
+
+## Domyślny profil radiowy / Startup LoRa profile
+
+PL: WebUI → LoRa → Startup LoRa profile: Last used (0, domyślnie i dla starszych kopii), EU (1), PL (2), UK (3), US (4). Klucz JSON `other.startupLoRaProfile`. Stały wybór obowiązuje przy każdym uruchomieniu; ręczne Change Frequency nadal działa do następnego restartu. Last used zachowuje dotychczasowe zapamiętywanie. Nie zmienia parametrów RF ani profili APRS. Sprawdź częstotliwość slotu i zgodność sprzętową.
+
+EN: WebUI → LoRa → Startup LoRa profile: Last used (0, default including legacy backups), EU (1), PL (2), UK (3), US (4). JSON `other.startupLoRaProfile`. A fixed slot is selected at every boot; manual Change Frequency remains available until restart. Last used preserves previous behavior. RF parameters and APRS profiles are unchanged. Verify slot frequency and hardware compatibility.

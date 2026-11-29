@@ -200,6 +200,7 @@ function loadSettings(settings) {
     document.getElementById("sendAltitude").checked                     = settings.other.sendAltitude ;
     document.getElementById("disableGPS").checked                       = settings.other.disableGPS;
     document.getElementById("cadActive").checked                        = settings.other.cadActive;
+    document.getElementById("startupLoRaProfile").value                 = String(settings.other.startupLoRaProfile ?? 0);
     document.getElementById("email").value                              = settings.other.email;
 
     // DISPLAY

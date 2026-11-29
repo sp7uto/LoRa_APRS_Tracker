@@ -142,6 +142,7 @@ bool Configuration::writeFile() {
         data["other"]["sendAltitude"]               = sendAltitude;
         data["other"]["disableGPS"]                 = disableGPS;
         data["other"]["cadActive"]                  = cadActive;
+        data["other"]["startupLoRaProfile"]         = startupLoRaProfile;
         data["other"]["email"]                      = email;
 
         serializeJson(data, configFile);
@@ -317,6 +318,8 @@ bool Configuration::readFile() {
         sendAltitude                    = data["other"]["sendAltitude"] | true;
         disableGPS                      = data["other"]["disableGPS"] | false;
         cadActive                       = data["other"]["cadActive"] | true;
+        startupLoRaProfile              = data["other"]["startupLoRaProfile"] | 0;
+        if (startupLoRaProfile < 0 || startupLoRaProfile > 4) startupLoRaProfile = 0;
         email                           = data["other"]["email"] | "";
 
         configFile.close();
@@ -431,6 +434,7 @@ void Configuration::setDefaultValues() {
     sendAltitude                    = true;
     disableGPS                      = false;
     cadActive                       = true;
+    startupLoRaProfile              = 0;
     email                           = "";
 
     Serial.println("New Data Created... All is Written!");

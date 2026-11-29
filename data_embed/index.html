@@ -369,6 +369,16 @@ body{background:var(--msh-bg);color:var(--msh-text);font-family:"Inter",system-u
                         </div>
 </section>
 <section class="panel-section" id="sec-lora">
+    <div class="row my-4">
+        <div class="col-lg-3"><h5>Startup LoRa profile</h5></div>
+        <div class="col-lg-9"><label for="startupLoRaProfile" class="form-label">Default RF profile after reboot</label>
+            <select name="startupLoRaProfile" id="startupLoRaProfile" class="form-select">
+                <option value="0">Last used (remember selection)</option>
+                <option value="1">1 - EU</option><option value="2">2 - PL</option>
+                <option value="3">3 - UK</option><option value="4">4 - US</option>
+            </select><small>Applied at next restart. PRG can still change RF profile during operation. Check the selected slot frequency and hardware compatibility before transmitting.</small>
+        </div>
+    </div>
                         <div class="row my-5 d-flex align-items-top">
                             <div class="col-lg-3 col-sm-12">
                                 <h5>
