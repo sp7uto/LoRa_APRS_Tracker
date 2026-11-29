@@ -295,10 +295,10 @@ namespace KEYBOARD_Utils {
 
     void rightArrow() {
         if (menuDisplay == 0 || menuDisplay == 200) {
-            if (myBeaconsIndex >= (myBeaconsSize - 1)) {
-                myBeaconsIndex = 0;
-            } else {
-                myBeaconsIndex++;
+            // Skip unconfigured profiles, including the fourth slot after migration.
+            for (int attempt = 0; attempt < myBeaconsSize; ++attempt) {
+                myBeaconsIndex = (myBeaconsIndex + 1) % myBeaconsSize;
+                if (usableTrackerCallsign(Config.beacons[myBeaconsIndex].callsign.c_str())) break;
             }
             displayToggle(true);
             displayTime = millis();

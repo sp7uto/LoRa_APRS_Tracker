@@ -45,6 +45,7 @@ SmartBeaconValues   smartBeaconSettings[3] = {
 namespace SMARTBEACON_Utils {
 
     void checkSettings(byte index) {
+        if (index >= 3) index = 0;
         if (smartBeaconSettingsIndex != index) {
             currentSmartBeaconValues = smartBeaconSettings[index];
             smartBeaconSettingsIndex = index;

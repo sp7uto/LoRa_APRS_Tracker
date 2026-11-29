@@ -329,7 +329,7 @@ namespace STATION_Utils {
                 int index = firstLine.toInt();
                 String logMessage;
                 if (type == 0) {
-                    myBeaconsIndex = index;
+                    myBeaconsIndex = (index >= 0 && index < (int)Config.beacons.size() && usableTrackerCallsign(Config.beacons[index].callsign.c_str())) ? index : 0;
                     logMessage = "Callsign Index:";
                 } else if (type == 1) {
                     loraIndex = index;

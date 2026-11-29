@@ -131,8 +131,32 @@ namespace WEB_Utils {
             return defaultValue;
         };
 
-        //  Beacons
-        for (int i = 0; i < 3; i++) {
+        // Validate every profile before changing any settings.
+        if (Config.beacons.size() != TRACKER_PROFILE_COUNT) {
+            request->send(500, "text/plain", "Invalid stored profile count");
+            return;
+        }
+        for (int i = 0; i < TRACKER_PROFILE_COUNT; i++) {
+            String prefix = "beacons." + String(i) + ".";
+            const char* fields[] = {"callsign","symbol","overlay","micE","comment","status","profileLabel","smartBeaconSetting"};
+            for (const char* field : fields) {
+                if (!request->hasParam(prefix + field, true)) {
+                    request->send(400, "text/plain", "Missing field: " + prefix + field);
+                    return;
+                }
+            }
+            String call = getParamStringSafe(prefix + "callsign");
+            call.trim();
+            call.toUpperCase();
+            String preset = getParamStringSafe(prefix + "smartBeaconSetting");
+            if (!validTrackerCallsign(call.c_str()) || (i == 0 && !usableTrackerCallsign(call.c_str())) ||
+                (preset != "0" && preset != "1" && preset != "2")) {
+                request->send(400, "text/plain", "Invalid callsign or SmartBeacon preset in profile " + String(i+1));
+                return;
+            }
+        }
+        // Beacons
+        for (int i = 0; i < TRACKER_PROFILE_COUNT; i++) {
             Config.beacons[i].callsign      = request->getParam("beacons." + String(i) + ".callsign", true)->value();
             Config.beacons[i].symbol        = request->getParam("beacons." + String(i) + ".symbol", true)->value();
             Config.beacons[i].overlay       = request->getParam("beacons." + String(i) + ".overlay", true)->value();

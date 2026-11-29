@@ -30,9 +30,8 @@ document.querySelector("input[type=file]").onchange = function () {
     const reader = new FileReader();
     reader.readAsText(file);
     reader.onload = () => {
-        const data = JSON.parse(reader.result);
-
-        loadSettings(data);
+        try { loadSettings(JSON.parse(reader.result)); }
+        catch (err) { alert(err.message); }
     };
 };
 
@@ -51,6 +50,13 @@ function fetchSettings() {
 }
 
 function loadSettings(settings) {
+    if (!settings || !Array.isArray(settings.beacons) || ![3,4].includes(settings.beacons.length)) {
+        throw new Error("Expected 3 or 4 tracker beacon profiles");
+    }
+    settings = JSON.parse(JSON.stringify(settings));
+    if (settings.beacons.length === 3) {
+        settings.beacons.push({callsign:"NOCALL-7",symbol:"=",overlay:"/",micE:"",comment:"",status:"",profileLabel:"Train",smartBeaconActive:true,smartBeaconSetting:2,gpsEcoMode:false});
+    }
     currentSettings = settings;
     
     // BEACONS
@@ -74,6 +80,8 @@ function loadSettings(settings) {
                             name="beacons.${index}.callsign" 
                             id="beacons.${index}.callsign" 
                             required
+                            pattern="[A-Z0-9]{1,6}(-([0-9]|1[0-5]))?"
+                            title="APRS callsign: 1-6 letters/digits, optional SSID 0-15"
                             value="${String(beacons.callsign ?? '').replace(/\s+/g, '')}"
                             oninput="this.value = this.value.toUpperCase().replace(/\\s+/g, '');">
                         <label for="beacons.${index}.callsign">Callsign</label>
@@ -548,10 +556,16 @@ function checkConnection() {
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    fetch(form.action, {
-        method: form.method,
-        body: new FormData(form),
-    });
+    try {
+        const response = await fetch(form.action, {method: form.method, body: new FormData(form), redirect: "manual"});
+        if (response.type !== "opaqueredirect" && !response.ok) {
+            alert(await response.text());
+            return;
+        }
+    } catch (err) {
+        // The tracker may have restarted before the response arrived.
+        console.warn("Save connection interrupted", err);
+    }
     saveModal.show();
     setTimeout(checkConnection, 2000);
 });

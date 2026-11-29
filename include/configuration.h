@@ -22,6 +22,7 @@
 #include <Arduino.h>
 #include <vector>
 #include <FS.h>
+#include "tracker_profiles.h"
 
 
 class WiFiAP {

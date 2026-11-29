@@ -25,6 +25,24 @@
 
 extern logging::Logger logger;
 
+static Beacon defaultTrackerProfile(int i) {
+    Beacon b;
+    const char* symbols[] = {"b", "[", ">", "="};
+    const char* labels[] = {"Bicycle", "Runner", "Car", "Train"};
+    const byte presets[] = {1, 0, 2, 2};
+    b.callsign = "NOCALL-7";
+    b.symbol = symbols[i];
+    b.overlay = "/";
+    b.micE = "";
+    b.comment = "";
+    b.status = "";
+    b.smartBeaconActive = true;
+    b.smartBeaconSetting = presets[i];
+    b.gpsEcoMode = false;
+    b.profileLabel = labels[i];
+    return b;
+}
+
 bool Configuration::writeFile() {
 
     Serial.println("Saving config..");
@@ -153,7 +171,9 @@ bool Configuration::readFile() {
         wifiAP.password             = data["wifiAP"]["password"] | "1234567890";
 
         JsonArray BeaconsArray = data["beacons"];
-        for (int i = 0; i < BeaconsArray.size(); i++) {
+        beacons.clear();
+        if (BeaconsArray.size() != TRACKER_PROFILE_COUNT) needsRewrite = true;
+        for (int i = 0; i < TRACKER_PROFILE_COUNT && i < (int)BeaconsArray.size(); i++) {
             Beacon bcn;
 
             bcn.callsign                = BeaconsArray[i]["callsign"] | "NOCALL-7";
@@ -166,11 +186,14 @@ bool Configuration::readFile() {
             bcn.comment                 = BeaconsArray[i]["comment"] | "";
             bcn.status                  = BeaconsArray[i]["status"] | "";
             bcn.smartBeaconActive       = BeaconsArray[i]["smartBeaconActive"] | true;
-            bcn.smartBeaconSetting      = BeaconsArray[i]["smartBeaconSetting"] | 0;
+            int preset = BeaconsArray[i]["smartBeaconSetting"] | 0;
+            bcn.smartBeaconSetting = (preset >= 0 && preset <= 2) ? preset : 0;
+            if (preset < 0 || preset > 2) needsRewrite = true;
             bcn.gpsEcoMode              = BeaconsArray[i]["gpsEcoMode"] | false;
             bcn.profileLabel            = BeaconsArray[i]["profileLabel"] | "";
             beacons.push_back(bcn);
         }
+        while (beacons.size() < TRACKER_PROFILE_COUNT) beacons.push_back(defaultTrackerProfile(beacons.size()));
 
         if (data["display"]["ecoMode"].isNull() ||
             data["display"]["timeout"].isNull() ||
@@ -313,20 +336,8 @@ void Configuration::setDefaultValues() {
     wifiAP.active                   = true;
     wifiAP.password                 = "1234567890";
 
-    for (int i = 0; i < 3; i++) {
-        Beacon beacon;
-        beacon.callsign             = "NOCALL-7";
-        beacon.symbol               = "[";
-        beacon.overlay              = "/";
-        beacon.micE                 = "";
-        beacon.comment              = "";
-        beacon.smartBeaconActive    = true;
-        beacon.smartBeaconSetting   = 0;
-        beacon.gpsEcoMode           = false;
-        beacon.profileLabel         = "";
-        beacon.status               = "";
-        beacons.push_back(beacon);
-    }
+    beacons.clear();
+    for (int i = 0; i < TRACKER_PROFILE_COUNT; i++) beacons.push_back(defaultTrackerProfile(i));
 
     display.ecoMode                 = false;
     display.timeout                 = 4;

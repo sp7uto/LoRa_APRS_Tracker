@@ -71,7 +71,7 @@ ____________________________________________________________________*/
 
 
 String      versionDate             = "2026-11-26";
-String      versionNumber           = "4.0.2";
+String      versionNumber           = "4.0.2-SP7UTO-dev";
 Configuration                       Config;
 HardwareSerial                      gpsSerial(1);
 TinyGPSPlus                         gps;
@@ -265,7 +265,7 @@ void loop() {
             STATION_Utils::checkStandingUpdateTime();
         }
         SMARTBEACON_Utils::checkFixedBeaconTime();
-        if (sendUpdate && gps_loc_update) STATION_Utils::sendBeacon();
+        if (sendUpdate && gps_loc_update && usableTrackerCallsign(currentBeacon->callsign.c_str())) STATION_Utils::sendBeacon();
         if (gps_time_update) SMARTBEACON_Utils::checkInterval(currentSpeed);
 
         if (millis() - refreshDisplayTime >= 1000 || gps_time_update) {
