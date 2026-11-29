@@ -19,6 +19,8 @@ import gzip
 import os
 import datetime
 Import("env")
+# Embed the actual PlatformIO environment in the firmware, not just the generic board ID.
+env.Append(CPPDEFINES=[("TRACKER_BUILD_TARGET", '\\\"%s\\\"' % env["PIOENV"])])
 
 files = [
   'data_embed/index.html',

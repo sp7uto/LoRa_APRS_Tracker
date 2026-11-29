@@ -11,3 +11,5 @@ v0.1.0-dev: cztery profile, migracja, walidacja znaków i indeksów, profil poci
 v0.1.0-dev: four profiles, migration, callsign and index validation, train profile using car preset. Status: development code; hardware tests pending.
 
 - PL/EN: Shared Web Installer iGate/Tracker, checked factory image catalog and reciprocal links. / Wspólny programator USB iGate i Trackera, kontrola obrazów i wzajemne odnośniki.
+
+- PL/EN: Hardware Information (menu + WebUI + read-only JSON endpoint). Compiled target is separated from detected MCU parameters; PCB revision not autodetected. / Informacje sprzętowe z rozróżnieniem wariantu kompilacji i wykrytych parametrów MCU. Testy kompilacji i sprzętu oczekują / build and hardware tests pending.

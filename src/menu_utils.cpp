@@ -27,6 +27,7 @@
 #include "board_pinout.h"
 #include "power_utils.h"
 #include "menu_utils.h"
+#include "hardware_info.h"
 #include "msg_utils.h"
 #include "gps_utils.h"
 #include "wx_utils.h"
@@ -353,7 +354,7 @@ namespace MENU_Utils {
 
 //////////
             case 20:    // 2.Configuration ---> Callsign
-                displayShow(" CONFIG>", "  Power Off", "> Change Callsign ", "  Change Frequency", "  Display",lastLine);
+                displayShow(" CONFIG>", "  Hardware Info", "> Change Callsign ", "  Change Frequency", "  Display",lastLine);
                 break;
             case 21:    // 2.Configuration ---> Change Freq
                 displayShow(" CONFIG>", "  Change Callsign ", "> Change Frequency", "  Display", "  " + checkBTType() + " (" + checkProcessActive(bluetoothActive) + ")",lastLine);
@@ -371,12 +372,27 @@ namespace MENU_Utils {
                 displayShow(" CONFIG>", "  Status", "> Notifications", "  Reboot", "  Power Off",lastLine);
                 break;
             case 26:    // 2.Configuration ---> Reboot
-                displayShow(" CONFIG>", "  Notifications", "> Reboot", "  Power Off", "  Change Callsign",lastLine);
+                displayShow(" CONFIG>", "  Notifications", "> Reboot", "  Power Off", "  Hardware Info",lastLine);
                 break;
             case 27:    // 2.Configuration ---> Power Off
-                displayShow(" CONFIG>", "  Reboot", "> Power Off", "  Change Callsign", "  Change Frequency",lastLine);
+                displayShow(" CONFIG>", "  Reboot", "> Power Off", "  Hardware Info", "  Change Callsign",lastLine);
                 break;
 
+
+            case 28:
+                displayShow(" CONFIG>", "  Power Off", "> Hardware Info", "  Change Callsign", "  Change Frequency", lastLine);
+                break;
+            case 280: {
+                String target = TRACKER_BUILD_TARGET;
+                displayShow(" HW INFO 1/3", target.substring(0, 21), target.substring(21, 42), versionNumber.substring(0, 21), "PCB: check marking", "1P=Next 2P=Exit");
+                break;
+            }
+            case 281:
+                displayShow(" HW INFO 2/3", String(ESP.getChipModel()) + " R" + ESP.getChipRevision(), String("Flash: ") + (ESP.getFlashChipSize()/1048576UL) + " MB", String("Cores: ") + ESP.getChipCores(), String("Heap: ") + (ESP.getFreeHeap()/1024UL) + " KB", "1P=Next 2P=Exit");
+                break;
+            case 282:
+                displayShow(" HW INFO 3/3", String("RF: ") + HardwareInfo::radioTarget(), String("GPS: ") + HardwareInfo::gpsTarget(), String("VEXT: ") + HardwareInfo::vextActive(), String("ADC: ") + HardwareInfo::adcActive(), "1P=Next 2P=Exit");
+                break;
 
             case 200:   // 2.Configuration ---> Change Callsign
                 displayShow(" CALLSIGN>", "","  Confirm Change?","","","<Back         Select>");

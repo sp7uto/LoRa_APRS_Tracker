@@ -21,6 +21,7 @@
 #include "board_pinout.h"
 #include "lora_utils.h"
 #include "web_utils.h"
+#include "hardware_info.h"
 #include "display.h"
 #include "utils.h"
 
@@ -63,6 +64,16 @@ namespace WEB_Utils {
 
     void handleStatus(AsyncWebServerRequest *request) {
         request->send(200, "text/plain", "OK");
+    }
+
+    void handleHardwareInfo(AsyncWebServerRequest *request) {
+        JsonDocument data;
+        HardwareInfo::fill(data);
+        String body;
+        serializeJson(data, body);
+        AsyncWebServerResponse *response = request->beginResponse(200, "application/json", body);
+        response->addHeader("Cache-Control", "no-store");
+        request->send(response);
     }
 
     void handleHome(AsyncWebServerRequest *request) {
@@ -350,6 +361,7 @@ namespace WEB_Utils {
     void setup() {
         server.on("/", HTTP_GET, handleHome);
         server.on("/status", HTTP_GET, handleStatus);
+        server.on("/hardware-info.json", HTTP_GET, handleHardwareInfo);
         //server.on("/received-packets.json", HTTP_GET, handleReceivedPackets);
         server.on("/configuration.json", HTTP_GET, handleReadConfiguration);
         server.on("/configuration.json", HTTP_POST, handleWriteConfiguration);

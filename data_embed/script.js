@@ -595,3 +595,40 @@ form.addEventListener("invalid", function (event) {
 }, true);
 
 fetchSettings();
+// Read-only hardware diagnostics. No configuration form fields are modified.
+async function refreshHardwareInfo() {
+    const list = document.getElementById("hardware-info-values");
+    const status = document.getElementById("hardware-info-status");
+    if (!list || !status) return;
+    status.textContent = "Reading hardware information…";
+    try {
+        const response = await fetch("/hardware-info.json", {cache:"no-store"});
+        if (!response.ok) throw Error("HTTP " + response.status);
+        const info = await response.json();
+        const fields = [
+          ["Build target (compiled)", info.buildTarget], ["Firmware", info.firmware],
+          ["Version date", info.versionDate], ["Build time (compiler)", info.buildTime],
+          ["Physical PCB revision", info.pcbRevision], ["MCU (detected)", info.chipModel],
+          ["MCU revision (detected)", info.chipRevision], ["CPU cores", info.cores],
+          ["Flash (bytes)", info.flashBytes], ["PSRAM (bytes)", info.psramBytes],
+          ["Free heap (bytes)", info.freeHeapBytes], ["LoRa target (compiled)", info.radioTarget],
+          ["GPS pins (compiled)", info.gpsPins], ["GPS disabled in configuration", info.gpsDisabledInConfig],
+          ["VEXT GPIO / active level", info.vextPin === undefined ? "Not specified" : info.vextPin + " / " + info.vextActiveLevel],
+          ["ADC GPIO / active level", info.adcPin === undefined ? "Not specified" : info.adcPin + " / " + info.adcActiveLevel],
+          ["Beacon profiles", info.profileCount]
+        ];
+        list.replaceChildren();
+        for (const [label,value] of fields) {
+            const dt=document.createElement("dt"),dd=document.createElement("dd");
+            dt.className="col-sm-6";dd.className="col-sm-6 text-break";
+            dt.textContent=label;dd.textContent=String(value ?? "Unavailable");
+            list.append(dt,dd);
+        }
+        status.textContent="Read-only information";
+    } catch (err) {
+        list.replaceChildren();
+        status.textContent="Hardware information unavailable: "+err.message;
+    }
+}
+document.querySelector('[data-target="sec-hardware-info"]').addEventListener("click",refreshHardwareInfo);
+document.getElementById("hardware-info-refresh").addEventListener("click",refreshHardwareInfo);

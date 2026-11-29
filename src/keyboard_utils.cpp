@@ -86,6 +86,7 @@ bool        showHumanHeading        = false;
 namespace KEYBOARD_Utils {
 
     void upArrow() {
+        if (menuDisplay >= 280 && menuDisplay <= 282) { menuDisplay = menuDisplay == 280 ? 282 : menuDisplay - 1; return; }
         if (menuDisplay >= 1 && menuDisplay <= 6) {
             menuDisplay--;
             if (menuDisplay < 1) menuDisplay = 6;
@@ -97,9 +98,9 @@ namespace KEYBOARD_Utils {
             if (menuDisplay < 130) menuDisplay = 133;
         }
 
-        else if (menuDisplay >= 20 && menuDisplay <= 27) {
+        else if (menuDisplay >= 20 && menuDisplay <= 28) {
             menuDisplay--;
-            if (menuDisplay < 20) menuDisplay = 27;
+            if (menuDisplay < 20) menuDisplay = 28;
         } else if (menuDisplay >= 220 && menuDisplay <= 221) {
             menuDisplay--;
             if (menuDisplay < 220) menuDisplay = 221;
@@ -150,6 +151,7 @@ namespace KEYBOARD_Utils {
     }
 
     void downArrow() {
+        if (menuDisplay >= 280 && menuDisplay <= 282) { menuDisplay = menuDisplay == 282 ? 280 : menuDisplay + 1; return; }
         if (menuDisplay == 0) {
             if (displayState) {
                 sendUpdate = true;
@@ -183,9 +185,9 @@ namespace KEYBOARD_Utils {
             menuDisplay = 11;
         }
 
-        else if (menuDisplay >= 20 && menuDisplay <= 27) {
+        else if (menuDisplay >= 20 && menuDisplay <= 28) {
         menuDisplay++;
-        if (menuDisplay > 27) menuDisplay = 20;
+        if (menuDisplay > 28) menuDisplay = 20;
         } else if (menuDisplay >= 220 && menuDisplay <= 221) {
             menuDisplay++;
             if (menuDisplay > 221) menuDisplay = 220;
@@ -294,6 +296,7 @@ namespace KEYBOARD_Utils {
     }
 
     void rightArrow() {
+        if (menuDisplay >= 280 && menuDisplay <= 282) { menuDisplay = 28; return; }
         if (menuDisplay == 0 || menuDisplay == 200) {
             // Skip unconfigured profiles, including the fourth slot after migration.
             for (int attempt = 0; attempt < myBeaconsSize; ++attempt) {
@@ -324,7 +327,7 @@ namespace KEYBOARD_Utils {
             STATION_Utils::saveIndex(0, myBeaconsIndex);
             sendStartTelemetry = true;
             if (menuDisplay == 200) menuDisplay = 20;
-        } else if ((menuDisplay >= 1 && menuDisplay <= 6) || (menuDisplay >= 11 &&menuDisplay <= 13) || (menuDisplay >= 20 && menuDisplay <= 27) || (menuDisplay >= 40 && menuDisplay <= 41)) {
+        } else if ((menuDisplay >= 1 && menuDisplay <= 6) || (menuDisplay >= 11 &&menuDisplay <= 13) || (menuDisplay >= 20 && menuDisplay <= 28) || (menuDisplay >= 40 && menuDisplay <= 41)) {
             menuDisplay = menuDisplay * 10;
         } else if (menuDisplay == 10) {
             MSG_Utils::loadMessagesFromMemory(0);
