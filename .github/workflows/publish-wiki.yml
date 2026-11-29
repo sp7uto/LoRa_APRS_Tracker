@@ -1,0 +1,48 @@
+name: Publish Tracker Wiki
+on:
+  push:
+    branches: [feature/tracker-enhancements]
+    paths:
+      - 'docs/tracker-enhancements/wiki/**'
+      - '.github/workflows/publish-wiki.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tracker-wiki-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate documentation
+        run: |
+          set -eu
+          for f in docs/tracker-enhancements/wiki/*.md; do test -s "$f"; done
+          test -s docs/tracker-enhancements/wiki/Home.md
+      - name: Synchronize initialized Wiki without deleting existing pages
+        env:
+          TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git"
+          if ! git ls-remote "$url" HEAD >/dev/null 2>&1; then
+            echo "::error::Wiki unavailable to repository token; check initialization and permissions."
+            exit 1
+          fi
+          git clone --quiet "$url" "$RUNNER_TEMP/wiki-live"
+          cd "$RUNNER_TEMP/wiki-live"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$GITHUB_WORKSPACE"/docs/tracker-enhancements/wiki/*.md .
+          mkdir -p images
+          cp -a "$GITHUB_WORKSPACE"/docs/tracker-enhancements/wiki/images/. images/
+          git add -- *.md images/ATTRIBUTION.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: synchronize Tracker Wiki PL/EN"
+            git push origin HEAD
+          fi

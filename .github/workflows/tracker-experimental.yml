@@ -1,0 +1,29 @@
+name: Tracker experimental CI
+on:
+  push:
+    branches: [feature/tracker-enhancements]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host validation
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror -Iinclude tests/tracker_profiles.cpp -o /tmp/tracker-profiles
+          /tmp/tracker-profiles
+          node --check data_embed/script.js
+          python3 -c 'import json; d=json.load(open("data/tracker_conf.json")); assert len(d["beacons"])==4; assert len(d["lora"])==4'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install platformio==6.1.18
+      - name: Build Heltec V3 GPS
+        run: pio run -e heltec_wifi_lora_32_V3_GPS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tracker-heltec-v3-gps-experimental
+          path: .pio/build/heltec_wifi_lora_32_V3_GPS/firmware.bin
+          if-no-files-found: error
