@@ -8,6 +8,9 @@ EN: CA2RXU fork with four APRS profiles. Initial target: Heltec V3 with GPS. Dev
 
 [Documentation PL/EN](docs/tracker-enhancements/README.md) · [Wiki](https://github.com/sp7uto/LoRa_APRS_Tracker/wiki) · [iGate companion](https://github.com/sp7uto/LoRa_APRS_iGate)
 
+
+[**Wspólny konfigurator / Shared generator**](https://sp7uto.github.io/LoRa_APRS_iGate/config-generator/) · [Offline HTML](https://github.com/sp7uto/LoRa_APRS_iGate/blob/feature/wifi-network-management/docs/config-generator/index.html) · [Generator guide PL/EN](docs/tracker-enhancements/wiki/Configuration-Generator.md)
+
 ---
 
 ## Original upstream README / Oryginalny README
