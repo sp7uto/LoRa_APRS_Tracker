@@ -18,6 +18,10 @@ PL: Jeden wspólny generator rozwijany w forku iGate obsługuje Tracker/TNC oraz
 
 EN: One shared generator maintained in the iGate fork supports Tracker/TNC and iGate/Digipeater, for CA2RXU and SP7UTO firmware. Select Tracker and the matching firmware (3 or 4 slots). No separate tracker generator is needed. Latest Pages deployment is unconfirmed; use the raw development HTML offline if needed.
 
+PL: Konfigurator umożliwia migrację oryginalnych kopii CA2RXU do obu forków SP7UTO bez nadpisywania dotychczasowych ustawień. EN: The generator migrates original CA2RXU backups to both SP7UTO forks without overwriting existing settings.
+
+[Migracja CA2RXU → SP7UTO / Migration guide](Configuration-Generator#migracja-ca2rxu--sp7uto--migration-from-ca2rxu-to-sp7uto)
+
 ## Dokumentacja / Documentation
 
 - [SP7UTO Edition — LoRa APRS Tracker](Home)
