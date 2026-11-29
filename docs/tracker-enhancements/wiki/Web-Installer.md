@@ -12,9 +12,9 @@ EN: Shared USB installer for both SP7UTO forks on iGate GitHub Pages. Select Tra
 
 - [iGate Wiki](https://github.com/sp7uto/LoRa_APRS_iGate/wiki) · [iGate fork](https://github.com/sp7uto/LoRa_APRS_iGate/tree/feature/wifi-network-management)
 - [Tracker Wiki](https://github.com/sp7uto/LoRa_APRS_Tracker/wiki)
-- [Central build workflow](https://github.com/sp7uto/LoRa_APRS_iGate/actions/workflows/shared-web-installer.yml)
+- [Central build workflow](https://github.com/sp7uto/LoRa_APRS_Tracker/actions/workflows/shared-web-installer.yml)
 - [ESP Web Tools](https://esphome.github.io/esp-web-tools/) — thanks to ESPHome/Open Home Foundation and Ricardo Guzmán CA2RXU.
 
-PL: Zmiany Trackera są pobierane podczas kolejnego centralnego workflow; sprawdź commit i status obrazu. Publikacja katalogu i testy fizyczne nie zostały jeszcze potwierdzone.
+PL: Workflow i katalog obrazów znajdują się w repozytorium Tracker (web-installer-assets). Zmiany iGate są pobierane podczas kolejnego centralnego workflow; sprawdź commit i status obrazu. Publikacja katalogu i testy fizyczne nie zostały jeszcze potwierdzone.
 
-EN: Tracker changes are included in the next central workflow run; check image commit/status. Catalog publication and physical testing are not yet confirmed.
+EN: The workflow and image catalog are hosted in the Tracker repository (web-installer-assets). iGate changes are included in the next central workflow run; check image commit/status. Catalog publication and physical testing are not yet confirmed.
