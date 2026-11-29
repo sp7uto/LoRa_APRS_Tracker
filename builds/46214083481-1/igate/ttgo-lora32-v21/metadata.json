@@ -1,0 +1,15 @@
+{
+  "project": "igate",
+  "target": "ttgo-lora32-v21",
+  "label": "LILYGO LoRa32 V2.1 433 MHz",
+  "chip": "esp32",
+  "flashMB": 4,
+  "commit": "a5338069851323ab13d32200331b51cab86c318c",
+  "factorySHA256": "c70f704d97e7a96866c23ee66d6271497098f10bc9e436625cf40fff8afb3e6c",
+  "otaSHA256": "fb57a5b048e925d530d90ee0de52f32b903b8f45f6a04ee898104bfa3a25da62",
+  "bytes": 4128768,
+  "spiffsOffset": 3997696,
+  "otaSlot": true,
+  "status": "build-and-layout-checked",
+  "chipFamily": "ESP32"
+}

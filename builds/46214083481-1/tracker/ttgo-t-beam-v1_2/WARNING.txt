@@ -1,0 +1,1 @@
+EXPERIMENTAL. Factory installation may erase ALL flash. Verified full backup required. No hardware validation implied.
