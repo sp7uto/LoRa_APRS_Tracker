@@ -1,12 +1,14 @@
 # Generator konfiguracji / Configuration generator
 
+**Dokumentacja centralna / Canonical guide:** [LoRa APRS Tools Wiki](https://github.com/sp7uto/LoRa_APRS_Tools/wiki/Configuration-Generator). This page retains device-specific guidance. / Ta strona zachowuje instrukcje dotyczące urządzenia.
+
 **SP7UTO experimental fork · CA2RXU upstream · GPL-3.0-or-later**
 
-[**Uruchom generator / Launch configuration generator**](https://sp7uto.github.io/LoRa_APRS_iGate/config-generator/) — GitHub Pages.
+[**Uruchom generator / Launch configuration generator**](https://sp7uto.github.io/LoRa_APRS_Tools/config-generator/) — GitHub Pages.
 
-[Web Installer iGate / Tracker](https://sp7uto.github.io/LoRa_APRS_iGate/web-installer/) — separate USB installer / oddzielny programator USB.
+[Web Installer iGate / Tracker](https://sp7uto.github.io/LoRa_APRS_Tools/web-installer/) — separate USB installer / oddzielny programator USB.
 
-[Samodzielny HTML / Standalone HTML](https://github.com/sp7uto/LoRa_APRS_iGate/blob/feature/wifi-network-management/docs/config-generator/index.html) · [Pełna instrukcja iGate / Full iGate manual](https://github.com/sp7uto/LoRa_APRS_iGate/wiki/Configuration-Generator) · [Źródło instrukcji / Manual source](https://github.com/sp7uto/LoRa_APRS_iGate/blob/feature/wifi-network-management/docs/wifi-network-management/wiki/Configuration-Generator.md)
+[Samodzielny HTML / Standalone HTML](https://github.com/sp7uto/LoRa_APRS_Tools/blob/main/docs/config-generator/index.html) · [Pełna instrukcja Tools / Full Tools manual](https://github.com/sp7uto/LoRa_APRS_Tools/wiki/Configuration-Generator) · [Źródło instrukcji / Manual source](https://github.com/sp7uto/LoRa_APRS_Tools/blob/main/wiki/Configuration-Generator.md)
 
 ## Polski
 
@@ -81,9 +83,9 @@ SP7UTO exports use the -SP7UTO.json suffix; CA2RXU retains its existing filename
 
 ## Migracja CA2RXU → SP7UTO / Migration from CA2RXU to SP7UTO
 
-PL: Wspólny [konfigurator](https://sp7uto.github.io/LoRa_APRS_iGate/config-generator/) pozwala wczytać oryginalny JSON CA2RXU i przygotować osobny plik dla eksperymentalnego forka SP7UTO. Nie zmienia pliku wejściowego ani firmware urządzenia. Wybierz właściwy typ urządzenia, zaimportuj kopię i ustaw docelowy firmware SP7UTO. 
+PL: Wspólny [konfigurator](https://sp7uto.github.io/LoRa_APRS_Tools/config-generator/) pozwala wczytać oryginalny JSON CA2RXU i przygotować osobny plik dla eksperymentalnego forka SP7UTO. Nie zmienia pliku wejściowego ani firmware urządzenia. Wybierz właściwy typ urządzenia, zaimportuj kopię i ustaw docelowy firmware SP7UTO. 
 
-EN: The shared [generator](https://sp7uto.github.io/LoRa_APRS_iGate/config-generator/) imports an original CA2RXU JSON and produces a separate file for the experimental SP7UTO fork. Neither the input file nor device firmware is changed. Select the matching device type, import its backup and choose SP7UTO as the target firmware.
+EN: The shared [generator](https://sp7uto.github.io/LoRa_APRS_Tools/config-generator/) imports an original CA2RXU JSON and produces a separate file for the experimental SP7UTO fork. Neither the input file nor device firmware is changed. Select the matching device type, import its backup and choose SP7UTO as the target firmware.
 
 | Typ / Device | Operacja / Action | Plik wynikowy / Output |
 | --- | --- | --- |

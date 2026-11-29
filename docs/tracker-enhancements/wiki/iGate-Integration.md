@@ -12,7 +12,7 @@
 
 ## Wspólny generator / Shared generator
 
-[Uruchom / Launch](https://sp7uto.github.io/LoRa_APRS_iGate/config-generator/) · [Instrukcja / Guide](Configuration-Generator) · [Dokumentacja iGate / iGate manual](https://github.com/sp7uto/LoRa_APRS_iGate/wiki/Configuration-Generator)
+[Uruchom / Launch](https://sp7uto.github.io/LoRa_APRS_Tools/config-generator/) · [Instrukcja / Guide](Configuration-Generator) · [Dokumentacja iGate / iGate manual](https://github.com/sp7uto/LoRa_APRS_Tools/wiki/Configuration-Generator)
 
 PL: Wybierz Tracker i firmware CA2RXU (3 profile) lub SP7UTO (4). Generator nie zapisuje nic na urządzeniu; Restore i Save wykonaj osobno. Najnowsza publikacja Pages wymaga potwierdzenia.
 

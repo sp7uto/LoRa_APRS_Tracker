@@ -14,8 +14,8 @@
 - [Przycisk PRG / PRG button](Button-Guide)
 - [Generator konfiguracji / Configuration generator](Configuration-Generator)
 - 🔄 [Migracja CA2RXU → SP7UTO / Migration guide](Configuration-Generator#migracja-ca2rxu--sp7uto--migration-from-ca2rxu-to-sp7uto)
-- [▶ Uruchom / Launch generator](https://sp7uto.github.io/LoRa_APRS_iGate/config-generator/)
-- [Instrukcja iGate / iGate generator manual](https://github.com/sp7uto/LoRa_APRS_iGate/wiki/Configuration-Generator)
+- [▶ Uruchom / Launch generator](https://sp7uto.github.io/LoRa_APRS_Tools/config-generator/)
+- [Instrukcja iGate / iGate generator manual](https://github.com/sp7uto/LoRa_APRS_Tools/wiki/Configuration-Generator)
 - [Web Installer](Web-Installer)
 - [Kopie i migracja / Backup and migration](Backup-and-Restore)
 - [Współpraca z iGate / iGate integration](iGate-Integration)
@@ -27,4 +27,4 @@
 
 [iGate Wiki](https://github.com/sp7uto/LoRa_APRS_iGate/wiki)
 
-- [▶ Wspólny Web Installer / Shared Web Installer](https://sp7uto.github.io/LoRa_APRS_iGate/web-installer/)
+- [▶ Wspólny Web Installer / Shared Web Installer](https://sp7uto.github.io/LoRa_APRS_Tools/web-installer/)
