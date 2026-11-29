@@ -2,6 +2,7 @@
 
 - [SP7UTO Edition — LoRa APRS Tracker](Home)
 - [Sprzęt / Hardware](Hardware)
+  - [Informacje sprzętowe / Hardware Information](Hardware-Information)
 - [Instalacja / Installation](Installation)
 - [Konfiguracja / Configuration](Configuration)
 - [Profile APRS / APRS profiles](Tracker-Profiles)
@@ -10,7 +11,6 @@
 - [LoRa i CAD / LoRa and CAD](LoRa)
 - [Akumulator / Battery](Battery-Management)
 - [Wi-Fi](WiFi-Management)
-- [Aplikacje mobilne / Mobile applications](Mobile-Applications)
 - [Przycisk PRG / PRG button](Button-Guide)
 - [Generator konfiguracji / Configuration generator](Configuration-Generator)
 - 🔄 [Migracja CA2RXU → SP7UTO / Migration guide](Configuration-Generator#migracja-ca2rxu--sp7uto--migration-from-ca2rxu-to-sp7uto)
@@ -23,6 +23,7 @@
 - [Diagnostyka / Troubleshooting](Troubleshooting)
 - [Historia zmian / Changelog](Changelog)
 - [Plan rozwoju / Roadmap](Roadmap)
+- [Aplikacje mobilne / Mobile applications](Mobile-Applications)
 - [Autorstwo / Credits](Credits)
 
 [iGate Wiki](https://github.com/sp7uto/LoRa_APRS_iGate/wiki)

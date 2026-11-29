@@ -9,3 +9,9 @@ Test hosta: `g++ -std=c++11 -Wall -Wextra -Werror -Iinclude tests/tracker_profil
 ## English
 
 Host test: `g++ -std=c++11 -Wall -Wextra -Werror -Iinclude tests/tracker_profiles.cpp -o /tmp/tracker-profiles && /tmp/tracker-profiles`. Then build Heltec V3. Hardware tests: 3→4 migration, save/reboot, cycle four slots, skip NOCALL, invalid SSID/space, RX/TX, APRS-IS, backup and rollback. Do not mark tests passed without evidence.
+
+## Hardware Information
+
+PL: Kompilacja Heltec V3 GPS [c2be3fa](https://github.com/sp7uto/LoRa_APRS_Tracker/actions/runs/46222427656) zakończona sukcesem. Test fizyczny: przejście przez wszystkie 3 ekrany, powrót PRG, odświeżanie WebUI, GET JSON i porównanie konfiguracji przed/po. Zweryfikuj deklarowany target z rzeczywistym oznaczeniem PCB. Nie uznawaj odczytu MCU za identyfikację PCB.
+
+EN: Heltec V3 GPS CI succeeded. Physical checks pending: all three pages and PRG exit, WebUI refresh, GET JSON and unchanged configuration before/after. Compare compiled target with actual PCB markings. [Hardware Information](Hardware-Information).

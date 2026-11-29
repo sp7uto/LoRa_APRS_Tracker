@@ -22,6 +22,7 @@ EN: One shared generator maintained in the iGate fork supports Tracker/TNC and i
 
 - [SP7UTO Edition — LoRa APRS Tracker](wiki/Home.md)
 - [Sprzęt / Hardware](wiki/Hardware.md)
+  - [Informacje sprzętowe / Hardware Information](wiki/Hardware-Information.md)
 - [Instalacja / Installation](wiki/Installation.md)
 - [Konfiguracja / Configuration](wiki/Configuration.md)
 - [Profile APRS / APRS profiles](wiki/Tracker-Profiles.md)
@@ -30,7 +31,6 @@ EN: One shared generator maintained in the iGate fork supports Tracker/TNC and i
 - [LoRa i CAD / LoRa and CAD](wiki/LoRa.md)
 - [Akumulator / Battery](wiki/Battery-Management.md)
 - [Wi-Fi](wiki/WiFi-Management.md)
-- [Aplikacje mobilne / Mobile applications](wiki/Mobile-Applications.md)
 - [Przycisk PRG / PRG button](wiki/Button-Guide.md)
 - [Generator konfiguracji / Configuration generator](wiki/Configuration-Generator.md)
 - [Web Installer](wiki/Web-Installer.md)
@@ -40,6 +40,7 @@ EN: One shared generator maintained in the iGate fork supports Tracker/TNC and i
 - [Diagnostyka / Troubleshooting](wiki/Troubleshooting.md)
 - [Historia zmian / Changelog](wiki/Changelog.md)
 - [Plan rozwoju / Roadmap](wiki/Roadmap.md)
+- [Aplikacje mobilne / Mobile applications](wiki/Mobile-Applications.md)
 - [Autorstwo / Credits](wiki/Credits.md)
 
 ## Wspólny Web Installer / Shared Web Installer

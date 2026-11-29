@@ -17,3 +17,7 @@ WebUI: Beaconing (four profiles, path and intervals), Station (GPS, altitude, Wi
 PL: Wybierz Tracker i firmware CA2RXU (3 profile) lub SP7UTO (4). Generator nie zapisuje nic na urządzeniu; Restore i Save wykonaj osobno. Najnowsza publikacja Pages wymaga potwierdzenia.
 
 EN: Select Tracker and CA2RXU (3 slots) or SP7UTO (4 slots). Generator does not write to the device; Restore and Save separately. Latest Pages deployment is unconfirmed.
+
+## Diagnostyka tylko do odczytu / Read-only diagnostics
+
+PL: Zakładka Hardware Information jest osobna od edytowalnej zakładki Hardware. Nie wymaga Save. EN: Hardware Information is separate from editable Hardware settings; no Save is required. [Hardware Information](Hardware-Information).

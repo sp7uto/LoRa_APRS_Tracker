@@ -26,6 +26,7 @@ PL: Konfigurator umożliwia migrację oryginalnych kopii CA2RXU do obu forków S
 
 - [SP7UTO Edition — LoRa APRS Tracker](Home)
 - [Sprzęt / Hardware](Hardware)
+  - [Informacje sprzętowe / Hardware Information](Hardware-Information)
 - [Instalacja / Installation](Installation)
 - [Konfiguracja / Configuration](Configuration)
 - [Profile APRS / APRS profiles](Tracker-Profiles)
@@ -34,7 +35,6 @@ PL: Konfigurator umożliwia migrację oryginalnych kopii CA2RXU do obu forków S
 - [LoRa i CAD / LoRa and CAD](LoRa)
 - [Akumulator / Battery](Battery-Management)
 - [Wi-Fi](WiFi-Management)
-- [Aplikacje mobilne / Mobile applications](Mobile-Applications)
 - [Przycisk PRG / PRG button](Button-Guide)
 - [Generator konfiguracji / Configuration generator](Configuration-Generator)
 - [Web Installer](Web-Installer)
@@ -44,6 +44,7 @@ PL: Konfigurator umożliwia migrację oryginalnych kopii CA2RXU do obu forków S
 - [Diagnostyka / Troubleshooting](Troubleshooting)
 - [Historia zmian / Changelog](Changelog)
 - [Plan rozwoju / Roadmap](Roadmap)
+- [Aplikacje mobilne / Mobile applications](Mobile-Applications)
 - [Autorstwo / Credits](Credits)
 
 ## Wspólny Web Installer / Shared Web Installer
