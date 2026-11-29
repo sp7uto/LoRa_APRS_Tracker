@@ -26,3 +26,5 @@
 - [Autorstwo / Credits](Credits)
 
 [iGate Wiki](https://github.com/sp7uto/LoRa_APRS_iGate/wiki)
+
+- [▶ Wspólny Web Installer / Shared Web Installer](https://sp7uto.github.io/LoRa_APRS_iGate/web-installer/)

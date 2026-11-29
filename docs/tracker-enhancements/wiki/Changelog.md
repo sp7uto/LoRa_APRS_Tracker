@@ -9,3 +9,5 @@ v0.1.0-dev: cztery profile, migracja, walidacja znaków i indeksów, profil poci
 ## English
 
 v0.1.0-dev: four profiles, migration, callsign and index validation, train profile using car preset. Status: development code; hardware tests pending.
+
+- PL/EN: Shared Web Installer iGate/Tracker, checked factory image catalog and reciprocal links. / Wspólny programator USB iGate i Trackera, kontrola obrazów i wzajemne odnośniki.
