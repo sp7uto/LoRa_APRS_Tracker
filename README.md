@@ -1,3 +1,17 @@
+# LoRa APRS Tracker — SP7UTO Edition
+
+**Experimental / Eksperymentalne · PL/EN · GPL-3.0-or-later**
+
+PL: Fork CA2RXU z obsługą czterech profili APRS. Priorytet: Heltec V3 z GPS. Kod rozwojowy; nie instalować przed testami. Oryginalna gałąź main pozostaje bez zmian.
+
+EN: CA2RXU fork with four APRS profiles. Initial target: Heltec V3 with GPS. Development code; do not install before validation. Upstream main is preserved.
+
+[Documentation PL/EN](docs/tracker-enhancements/README.md) · [Wiki](https://github.com/sp7uto/LoRa_APRS_Tracker/wiki) · [iGate companion](https://github.com/sp7uto/LoRa_APRS_iGate)
+
+---
+
+## Original upstream README / Oryginalny README
+
 # CA2RXU LoRa APRS Tracker/Station
 
 This firmware is for using ESP32 based boards with LoRa Modules and GPS to live in the APRS world.

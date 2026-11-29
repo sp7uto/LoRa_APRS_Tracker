@@ -1,0 +1,11 @@
+# Historia zmian / Changelog
+
+**SP7UTO experimental fork · CA2RXU upstream · GPL-3.0-or-later**
+
+## Polski
+
+v0.1.0-dev: cztery profile, migracja, walidacja znaków i indeksów, profil pociągu wykorzystujący algorytm samochodu. Status: kod rozwojowy; testy sprzętowe oczekują.
+
+## English
+
+v0.1.0-dev: four profiles, migration, callsign and index validation, train profile using car preset. Status: development code; hardware tests pending.

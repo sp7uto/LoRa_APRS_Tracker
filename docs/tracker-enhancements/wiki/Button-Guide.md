@@ -1,0 +1,11 @@
+# Przycisk PRG / PRG button
+
+**SP7UTO experimental fork · CA2RXU upstream · GPL-3.0-or-later**
+
+## Polski
+
+Krótko na aktywnym ekranie: żądanie beaconu; na wygaszonym: wybudzenie. Dwa kliknięcia: menu. Trzy: menu zasilania/Wi-Fi. Długie na ekranie głównym: następny skonfigurowany profil. Simplified Tracker Mode wyłącza obsługę menu.
+
+## English
+
+Short on active main screen: request beacon; on sleeping display: wake. Double click: menu. Triple: power/Wi-Fi menu. Long on main screen: next configured profile. Simplified Tracker Mode disables menu controls.
