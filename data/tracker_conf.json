@@ -134,7 +134,8 @@
     "deviceName": "LoRaTracker",
     "useBLE": false,
     "useKISS": false,
-    "sendNMEA": false
+    "sendNMEA": false,
+    "acceptOwnFrames": true
   },
   "pttTrigger": {
     "active": false,

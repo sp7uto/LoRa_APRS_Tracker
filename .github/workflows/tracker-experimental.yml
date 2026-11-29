@@ -14,6 +14,8 @@ jobs:
         run: |
           g++ -std=c++11 -Wall -Wextra -Werror -Iinclude tests/tracker_profiles.cpp -o /tmp/tracker-profiles
           /tmp/tracker-profiles
+          g++ -std=c++11 -Wall -Wextra -Werror -Iinclude tests/own_frames.cpp -o /tmp/own-frames
+          /tmp/own-frames
           node --check data_embed/script.js
           python3 -c 'import json; d=json.load(open("data/tracker_conf.json")); assert len(d["beacons"])==4; assert len(d["lora"])==4'
       - uses: actions/setup-python@v5

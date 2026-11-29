@@ -21,3 +21,5 @@ EN: Select Tracker and CA2RXU (3 slots) or SP7UTO (4 slots). Generator does not 
 ## Diagnostyka tylko do odczytu / Read-only diagnostics
 
 PL: Zakładka Hardware Information jest osobna od edytowalnej zakładki Hardware. Nie wymaga Save. EN: Hardware Information is separate from editable Hardware settings; no Save is required. [Hardware Information](Hardware-Information).
+
+PL: [Accept own frames](Mobile-Applications#accept-own-frames-sp7uto) w sekcji Connectivity → Bluetooth; domyślnie ON. EN: Bluetooth own-frame forwarding, defaults ON; see [Mobile Applications](Mobile-Applications).

@@ -216,11 +216,13 @@ function loadSettings(settings) {
     document.getElementById("bluetooth.useBLE").value                   = settings.bluetooth.useBLE ? "1" : "0";
     document.getElementById("bluetooth.useKISS").value                  = settings.bluetooth.useKISS ? "1" : "0";
     document.getElementById("bluetooth.sendNMEA").checked               = settings.bluetooth.sendNMEA;
+    document.getElementById("bluetooth.acceptOwnFrames").checked       = settings.bluetooth.acceptOwnFrames ?? true;
     BluetoothActiveCheckbox.checked = settings.bluetooth.active;
     BluetoothDeviceName.disabled    = !BluetoothActiveCheckbox.checked;
     BluetoothUseBle.disabled        = !BluetoothActiveCheckbox.checked;
     BluetoothUseKiss.disabled       = !BluetoothActiveCheckbox.checked;
     BluetoothSendNmea.disabled      = !BluetoothActiveCheckbox.checked;
+    BluetoothAcceptOwn.disabled     = !BluetoothActiveCheckbox.checked;
 
     // LORA
     const loraContainer = document.getElementById("lora-settings");
@@ -433,11 +435,13 @@ const BluetoothDeviceName       = document.querySelector('input[name="bluetooth.
 const BluetoothUseBle           = document.querySelector('select[name="bluetooth.useBLE"]');
 const BluetoothUseKiss          = document.querySelector('select[name="bluetooth.useKISS"]');
 const BluetoothSendNmea         = document.querySelector('input[name="bluetooth.sendNMEA"]');
+const BluetoothAcceptOwn        = document.querySelector('input[name="bluetooth.acceptOwnFrames"]');
 BluetoothActiveCheckbox.addEventListener("change", function () {
     BluetoothDeviceName.disabled    = !this.checked;
     BluetoothUseBle.disabled        = !this.checked;
     BluetoothUseKiss.disabled       = !this.checked;
     BluetoothSendNmea.disabled      = !this.checked;
+    BluetoothAcceptOwn.disabled     = !this.checked;
 });
 
 // Battery Switches

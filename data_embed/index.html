@@ -501,6 +501,12 @@ body{background:var(--msh-bg);color:var(--msh-text);font-family:"Inter",system-u
                                             >
                                         </div>
                                         <small>Forwards the raw NMEA sentences from the GPS to the phone as they arrive, in the same Bluetooth stream as the APRS packets. Enable only if the app on the phone uses (or ignores) NMEA data.</small>
+                                        <div class="form-check form-switch mt-3">
+                                            <input type="hidden" name="bluetooth.acceptOwnFramesPresent" value="1">
+                                            <input type="checkbox" name="bluetooth.acceptOwnFrames" id="bluetooth.acceptOwnFrames" class="form-check-input" checked>
+                                            <label for="bluetooth.acceptOwnFrames" class="form-label">Accept own frames</label>
+                                        </div>
+                                        <small>Forward received frames matching any configured beacon callsign and the existing local BLE beacon echo. OFF suppresses these only on the phone link; RF operation is unchanged. This is not a TX permission switch.</small>
                                     </div>
                                 </div>
                             </div>

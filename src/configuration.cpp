@@ -89,6 +89,7 @@ bool Configuration::writeFile() {
         #endif
         data["bluetooth"]["useKISS"]                = bluetooth.useKISS;
         data["bluetooth"]["sendNMEA"]               = bluetooth.sendNMEA;
+        data["bluetooth"]["acceptOwnFrames"]        = bluetooth.acceptOwnFrames;
 
         for (int i = 0; i < loraTypes.size(); i++) {
             data["lora"][i]["frequency"]                = loraTypes[i].frequency;
@@ -208,10 +209,12 @@ bool Configuration::readFile() {
             data["bluetooth"]["deviceName"].isNull() ||
             data["bluetooth"]["useBLE"].isNull() ||
             data["bluetooth"]["useKISS"].isNull() ||
-            data["bluetooth"]["sendNMEA"].isNull()) needsRewrite = true;
+            data["bluetooth"]["sendNMEA"].isNull() ||
+            data["bluetooth"]["acceptOwnFrames"].isNull()) needsRewrite = true;
         bluetooth.active                = data["bluetooth"]["active"] | false;
         bluetooth.deviceName            = data["bluetooth"]["deviceName"] | "LoRaTracker";
         bluetooth.sendNMEA              = data["bluetooth"]["sendNMEA"] | false;
+        bluetooth.acceptOwnFrames       = data["bluetooth"]["acceptOwnFrames"] | true;
         #ifdef HAS_BT_CLASSIC
             bluetooth.useBLE            = data["bluetooth"]["useBLE"] | false;
             bluetooth.useKISS           = data["bluetooth"]["useKISS"] | false;
@@ -347,6 +350,7 @@ void Configuration::setDefaultValues() {
     bluetooth.active                = false;
     bluetooth.deviceName            = "LoRaTracker";
     bluetooth.sendNMEA              = false;
+    bluetooth.acceptOwnFrames       = true;
     #ifdef HAS_BT_CLASSIC
         bluetooth.useBLE            = false;
         bluetooth.useKISS           = false;

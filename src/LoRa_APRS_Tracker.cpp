@@ -48,6 +48,7 @@ ____________________________________________________________________*/
 #include "keyboard_utils.h"
 #include "joystick_utils.h"
 #include "configuration.h"
+#include "own_frames.h"
 #include "battery_utils.h"
 #include "station_utils.h"
 #include "thermal_utils.h"
@@ -233,12 +234,22 @@ void loop() {
     MSG_Utils::clean15SegBuffer();
 
     if (bluetoothActive && bluetoothConnected) {
+        const String receivedFrame = packet.text.substring(3);
+        bool forwardFrame = true;
+        if (!Config.bluetooth.acceptOwnFrames) {
+            for (const auto& beacon : Config.beacons) {
+                if (isOwnFrameSource(receivedFrame.c_str(), beacon.callsign.c_str())) {
+                    forwardFrame = false;
+                    break;
+                }
+            }
+        }
         if (Config.bluetooth.useBLE) {
-            BLE_Utils::sendToPhone(packet.text.substring(3));
+            if (forwardFrame) BLE_Utils::sendToPhone(receivedFrame);
             BLE_Utils::sendToLoRa();
         } else {
             #ifdef HAS_BT_CLASSIC
-                BLUETOOTH_Utils::sendToPhone(packet.text.substring(3));
+                if (forwardFrame) BLUETOOTH_Utils::sendToPhone(receivedFrame);
                 BLUETOOTH_Utils::sendToLoRa();
             #endif
         }

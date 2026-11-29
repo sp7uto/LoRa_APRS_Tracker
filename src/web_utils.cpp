@@ -232,6 +232,10 @@ namespace WEB_Utils {
             #endif
             Config.bluetooth.useKISS            = getParamIntSafe("bluetooth.useKISS", Config.bluetooth.useKISS) == 1;
             Config.bluetooth.sendNMEA           = request->hasParam("bluetooth.sendNMEA", true);
+            // Presence marker preserves older clients that do not expose this option.
+            if (request->hasParam("bluetooth.acceptOwnFramesPresent", true)) {
+                Config.bluetooth.acceptOwnFrames = request->hasParam("bluetooth.acceptOwnFrames", true);
+            }
         }
 
         // LORA

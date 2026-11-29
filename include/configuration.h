@@ -118,6 +118,7 @@ public:
     bool    useBLE;
     bool    useKISS;
     bool    sendNMEA;
+    bool    acceptOwnFrames;
 };
 
 
